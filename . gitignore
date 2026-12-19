@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+build/
+dist/
+*.spec
+
+# Local monitoring data
+data/application.log
+data/security_events.db
+data/config.json
+
+# Generated reports
+reports/
