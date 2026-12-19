@@ -1,60 +1,133 @@
-# Modular Threat Detection Engine
+Modular Threat Detection Engine
 
-**Engineered by Sohail Khan | SOC Analyst**
+Engineered by Sohail Khan | SOC Analyst
 
-A local, Windows-focused defensive endpoint monitoring application built with Python and CustomTkinter.
+A Windows-focused defensive endpoint monitoring and threat detection application built with Python and CustomTkinter.
 
-## Install
+The project is available in two versions:
 
-1. Install Python 3.10 or newer.
-2. Open a terminal in this folder.
-3. Run:
+- Windows EXE: Run the application without installing Python.
+- Python Source Code: Install dependencies and run or modify the application yourself.
 
-```bash
-python -m pip install -r requirements.txt
-python main.py
-```
+🖥️ Windows Executable (Recommended)
 
-For broader process and connection visibility, run the application with appropriate permissions on a computer you own or are authorized to monitor.
+You can download the ready-to-use Windows version from GitHub Releases.
 
-## Current telemetry scope
+"Download Modular Threat Detection Engine v1.0.0" (https://github.com/Sohail-defends/Modular-threat-detection-Engine/releases/latest)
 
-- New process starts (PID, parent PID, user, executable and command line when accessible).
-- Newly observed outbound network connections (owning PID, remote IP and port when accessible).
-- Local SQLite event and alert history.
-- Five explainable voters: rule matching, behavior heuristics, process/network event correlation, local baseline and local trust/block lists.
-- Majority classification: MALICIOUS, LEGITIMATE or UNDETERMINED.
-- JSON rule import, enable/disable, remove and export.
+How to run the EXE
+
+1. Download "ModularThreatDetectionEngine-v1.0-Windows.zip".
+2. Extract the ZIP file.
+3. Open the extracted folder.
+4. Double-click "ModularThreatDetectionEngine.exe".
+
+Python installation is not required.
+
+Important: Keep the "_internal" folder and all supporting files together with the EXE. Do not move the EXE out of its folder.
+
+Features
+
+Five-Voter Detection Engine
+
+The application uses five detection technologies:
+
+1. Rule-Based Detection – Identifies activity matching configured detection rules.
+2. Behavioral Analysis – Examines suspicious process behavior and command-line patterns.
+3. Event Correlation – Correlates process and network activity.
+4. Baseline Learning – Learns normal activity patterns.
+5. Trust & Reputation – Checks locally configured trusted and blocked items.
+
+The engine produces three possible classifications:
+
+- 🔴 MALICIOUS
+- 🟢 LEGITIMATE
+- 🟡 UNDETERMINED
+
+Each verdict includes supporting evidence and detection reasoning.
+
+Other Capabilities
+
+- Windows process monitoring.
+- Outbound network connection monitoring.
+- SQLite event and alert storage.
+- Alert investigation workspace.
+- Detection rule management.
+- Local trusted and blocked lists.
+- Baseline learning.
 - CSV event and alert exports.
-- Scrollable pages with vertical and horizontal scrollbars.
+- Monitoring data reset.
+- Configurable monitoring interval.
 
-## Detection rule format
+Python Installation
 
-See `detection_rules/example_powershell_rule.json`.
+If you want to run or modify the source code:
 
-Supported condition keys:
-- `process_name`: string or list of process names.
-- `event_type`: string or list (for example `process_start`, `network_connection`).
-- `command_contains`: string or list of substrings.
-- `command_regex`: regular expression.
-- `executable_contains`: substring of executable path.
-- `remote_ip`: string or list of IP addresses.
-- `min_remote_port`: minimum remote port number.
+Requirements:
 
-A rule is a pattern detector, not a verdict of proven compromise. Import only rules from sources you trust and test them before operational use.
+- Windows 10 or newer.
+- Python 3.10 or newer.
 
-## Important limitations
+Install dependencies:
 
-This is a practical endpoint monitoring and detection project, not a complete EDR or antivirus product. It does not currently collect every Windows Event Log channel, DNS query, packet payload, USB event, registry change, or filesystem event. It does not query online threat-intelligence services. Baseline learning can learn malicious behavior if enabled on an already-compromised machine. It does not automatically kill processes, quarantine files, or block network traffic.
+python -m pip install -r requirements.txt
 
-The five-voter design is an explainable heuristic. A majority vote is not proof. Validate findings with trusted telemetry and analyst review. The local trust voter uses manually configured process names, SHA-256 hashes and IP addresses; a trusted process name is a broad exception and should be used carefully.
+Run the application:
 
-## Data locations
+python main.py
 
-- `data/security_events.db`: events, alerts, baseline and audit records.
-- `data/config.json`: settings and local trust lists.
-- `data/application.log`: application log.
-- `detection_rules/`: JSON detection rule files.
-- `reports/`: CSV exports.
+Project Structure
 
-Only monitor systems for which you have authorization.
+Modular-Threat-Detection-Engine/
+│
+├── main.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+│
+├── detection_rules/
+│   └── example_powershell_rule.json
+│
+├── data/
+├── reports/
+└── dist/
+
+Current Monitoring Scope
+
+The current version monitors:
+
+- New process starts, including process name, PID, parent PID, username, executable path and command line when accessible.
+- Newly observed outbound network connections, including owning PID, remote IP and port when accessible.
+- Local SQLite event and alert history.
+
+Important Limitations
+
+This is an independent defensive endpoint monitoring project, not a replacement for professional EDR or antivirus software.
+
+It does not currently collect every Windows Event Log channel, DNS query, packet payload, USB event, registry change or filesystem event.
+
+It does not automatically terminate processes, quarantine files or block network traffic.
+
+Detection results are heuristic and require analyst validation. A majority vote is not proof of compromise.
+
+Technology Stack
+
+- Python
+- CustomTkinter
+- psutil
+- SQLite
+- PyInstaller
+
+Author
+
+Sohail Khan
+
+Cybersecurity | SOC Analysis | Blue Team | Threat Detection
+
+GitHub: "Sohail-defends" (https://github.com/Sohail-defends)
+
+Disclaimer
+
+This project is developed for defensive cybersecurity learning, endpoint monitoring and authorized security testing.
+
+Only monitor systems for which you have permission.
