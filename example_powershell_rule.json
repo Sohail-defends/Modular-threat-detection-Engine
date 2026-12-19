@@ -1,0 +1,21 @@
+{
+  "rule_id": "WIN-PS-001",
+  "rule_name": "PowerShell encoded or download command",
+  "enabled": true,
+  "severity": "High",
+  "description": "Flags PowerShell command lines containing common encoded-command or script-download indicators. Validate the context before escalation.",
+  "conditions": {
+    "process_name": [
+      "powershell.exe",
+      "pwsh.exe"
+    ],
+    "command_contains": [
+      "-EncodedCommand",
+      "DownloadString",
+      "FromBase64String"
+    ]
+  },
+  "mitre_attack": "T1059.001",
+  "version": "1.0",
+  "author": "Sohail Khan"
+}
